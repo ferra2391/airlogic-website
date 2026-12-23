@@ -39,7 +39,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--verde);outline-offset:3px}
 .hero :focus-visible,.pannello :focus-visible,.contatti :focus-visible{outline-color:#fff}
-.contenuto{width:100%;max-width:calc(1440px + var(--margine)*2);margin-inline:auto;padding-inline:var(--margine)}
+.contenuto{width:100%;max-width:calc(clamp(1440px,76vw,1800px) + var(--margine)*2);margin-inline:auto;padding-inline:var(--margine)}
 .sezione{padding-block:var(--aria)}
 .sezione+.sezione:not(.metodo,#certificazioni){padding-top:0}
 .tenue{color:var(--grigio)}
@@ -103,7 +103,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;background:#1d2417;color:#fff}
 .lastre{position:absolute;inset:0;overflow:hidden;transform:translateY(calc(var(--h,0)*18%))}
 .lastre img,.lastre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lastre::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/0) 22%,rgb(0 0 0/0) 40%,rgb(0 0 0/.74) 80%),linear-gradient(90deg,rgb(0 0 0/.5),rgb(0 0 0/0) 62%)}
+.lastre::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(0 0 0/.5),rgb(0 0 0/0) 22%,rgb(0 0 0/0) 40%,rgb(0 0 0/.74) 80%),linear-gradient(90deg,rgb(0 0 0/.62),rgb(0 0 0/0) 64%)}
 .lastre img{opacity:0;animation:lastra 24s infinite both;animation-delay:calc(var(--n)*8s)}
 .lastre img:first-child{animation-name:prima}
 @keyframes lastra{0%{opacity:0;transform:scale(1.07)}5%{opacity:1}33%{opacity:1}39%{opacity:0;transform:scale(1)}to{opacity:0}}
@@ -178,7 +178,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pannello .sopra{position:absolute;z-index:2;inset:auto 0 0;padding:clamp(16px,1.7vw,28px)}
 .pannello button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font:inherit;letter-spacing:inherit}
 .pannello button::before{content:"";position:absolute;inset:-1000px 0 0}
-.pannello h3{font-size:clamp(20px,1.7vw,24px)}
+.pannello h3{font-size:clamp(18px,1.4vw,24px)}
 .pannello.aperto h3{font-size:clamp(28px,2.9vw,44px);letter-spacing:-.032em;line-height:1.04}
 .piega{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;transition:grid-template-rows .6s var(--curva)}
 .aperto .piega,html:not(.js) .piega{grid-template-rows:1fr;visibility:visible;opacity:1;transition:grid-template-rows .6s var(--curva),opacity .5s .3s}
@@ -187,6 +187,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .piega ul{display:flex;flex-wrap:wrap;gap:6px;padding-top:18px}
 .piega li{background:rgb(255 255 255/.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:6px;padding:5px 11px;font-size:15px;font-weight:500}
 @media (hover:hover){.pannello:not(.aperto):hover img{transform:scale(1.05)}}
+@media (min-width:861px){
+  /* segno + sui pannelli chiusi: si capisce che si aprono */
+  .pannello::before{content:"";position:absolute;z-index:3;right:16px;top:16px;width:44px;height:44px;border-radius:6px;pointer-events:none;transition:opacity .3s,background-color .3s;background:linear-gradient(#141414,#141414) center/18px 2px no-repeat,linear-gradient(#141414,#141414) center/2px 18px no-repeat,#fff}
+  .pannello.aperto::before{opacity:0}
+}
+@media (min-width:861px) and (max-width:1180px){
+  /* finestre strette e tablet: titoli interi anche nei pannelli chiusi */
+  .pannello.aperto{flex-grow:2.3}
+  .pannello:not(.aperto) h3{font-size:15px;letter-spacing:-.015em}
+}
 @media (max-width:860px){
   .pannelli{flex-direction:column;height:auto}
   .pannello{flex:none;height:230px;transition:height .7s var(--curva)}
@@ -262,10 +272,11 @@ dialog.scheda{width:100%;height:100%;max-width:none;max-height:none;margin:0;pad
 /* ========== 10. METODO ========== */
 .metodo{background:var(--nebbia)}
 .metodo-griglia{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,48px) clamp(24px,6vw,110px)}
-.fisso{display:contents}
-.fisso h2{grid-column:1/-1}
-.tavola{position:sticky;top:80px;height:calc(100vh - 104px);max-height:740px;align-self:start;background:#fff;border-radius:var(--raggio);padding:clamp(12px,2vw,32px)}
+.fisso{position:sticky;top:88px;height:calc(100vh - 112px);max-height:900px;align-self:start;display:flex;flex-direction:column;gap:clamp(16px,2.4vh,28px)}
+.fisso h2{font-size:clamp(32px,min(3.7vw,6.4vh),64px)}
+.tavola{flex:1;min-height:0;background:#fff;border-radius:var(--raggio);padding:clamp(12px,2vw,32px)}
 .tavola svg{display:block;width:100%;height:100%}
+.metodo ol{padding-bottom:24vh}
 .passo{min-height:76vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .5s}
 .passo.attivo,html:not(.js) .passo{opacity:1}
 .passo b{font-size:clamp(56px,6vw,92px);font-weight:600;letter-spacing:-.036em;line-height:.9;color:var(--verde)}
@@ -280,9 +291,10 @@ dialog.scheda{width:100%;height:100%;max-width:none;max-height:none;margin:0;pad
 @media (max-width:860px){
   .metodo-griglia{grid-template-columns:minmax(0,1fr);gap:0}
   /* titolo e disegno restano fermi sotto l'header mentre scorrono i passaggi */
-  .fisso{display:block;position:sticky;top:63px;z-index:2;margin-inline:calc(var(--margine)*-1);background:var(--nebbia)}
+  .fisso{display:block;height:auto;max-height:none;top:63px;z-index:2;margin-inline:calc(var(--margine)*-1);background:var(--nebbia)}
   .fisso h2{padding:18px var(--margine) 16px;font-size:clamp(28px,7.6vw,44px)}
-  .tavola{position:static;height:36vh;height:36svh;border-radius:0}
+  .tavola{height:36vh;height:36svh;border-radius:0}
+  .metodo ol{padding-bottom:0}
   .passo{min-height:52vh;min-height:52svh;justify-content:flex-start;padding-top:24px;gap:10px}
 }
 /* ========== 11. CERTIFICAZIONI ========== */
